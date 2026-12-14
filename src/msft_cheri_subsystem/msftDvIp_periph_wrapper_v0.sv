@@ -787,7 +787,7 @@ msftDvIp_axi_dma_apb #(
 // ==================================================
 assign irqs[15:0]  = 16'h0000;
 assign irqs[16]    = 1'b0;
-assign irqs[17]    = tmr0_irq | tmr0_irq;
+assign irqs[17]    = tmr0_irq | tmr1_irq;
 assign irqs[25:18] = 8'h00;
 assign irqs[31:26] = irqs_ext;
 
