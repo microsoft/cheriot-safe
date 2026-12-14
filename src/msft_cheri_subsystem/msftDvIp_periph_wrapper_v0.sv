@@ -335,13 +335,15 @@ wire                                     psuberr_gpio1;
 // Instance msftDvIp_creg_timer0 wire definitions
 // ==================================================
 wire                                     tmr0_irq;
-wire                                     err;
-wire                                     sticky_err;
+wire                                     tmr0_err;
+wire                                     tmr0_sticky_err;
 
 // ==================================================
 // Instance msftDvIp_creg_timer1 wire definitions
 // ==================================================
 wire                                     tmr1_irq;
+wire                                     tmr1_err;
+wire                                     tmr1_sticky_err;
 
 // ==================================================
 // Instance msftDvIp_jtag_driver wire definitions
@@ -395,7 +397,7 @@ wire [31:0]                              gpio_alt1_oen;
 wire [31:0]                              gpio0_alt1_out;
 wire [31:0]                              gpio_alt2_in;
 wire [31:0]                              gpio_alt2_oen;
-wire [31:0]                              gpio_alt2_out;
+wire [31:0]                              gpio0_alt2_out;
 
 // ==================================================
 // Instance msftDvIp_gpio1 wire definitions
@@ -408,6 +410,7 @@ wire [31:0]                              gpio_alt_out;
 wire [31:0]                              gpio1_alt1_in;
 wire [31:0]                              gpio1_alt1_oen;
 wire [31:0]                              gpio_alt1_out;
+wire [31:0]                              gpio_alt2_out;
 wire [31:0]                              gpio1_alt2_in;
 wire [31:0]                              gpio1_alt2_oen;
 
@@ -574,8 +577,8 @@ msftDvIp_creg_timer msftDvIp_creg_timer0_i (
   .pready_o                      ( pready_tmr0                              ),
   .psuberr_o                     ( psuberr_tmr0                             ),
   .irq_o                         ( tmr0_irq                                 ),
-  .err_o                         ( err                                      ),
-  .sticky_err_o                  ( sticky_err                               )
+  .err_o                         ( tmr0_err                                 ),
+  .sticky_err_o                  ( tmr0_sticky_err                          )
 );
 
 
@@ -598,8 +601,8 @@ msftDvIp_creg_timer msftDvIp_creg_timer1_i (
   .pready_o                      ( pready_tmr1                              ),
   .psuberr_o                     ( psuberr_tmr1                             ),
   .irq_o                         ( tmr1_irq                                 ),
-  .err_o                         ( err                                      ),
-  .sticky_err_o                  ( sticky_err                               )
+  .err_o                         ( tmr1_err                                 ),
+  .sticky_err_o                  ( tmr1_sticky_err                          )
 );
 
 
@@ -846,7 +849,7 @@ msftDvIp_gpio #(
   .gpio_alt1_out_o               ( gpio0_alt1_out                           ),
   .gpio_alt2_in_i                ( gpio_alt2_in                             ),
   .gpio_alt2_oen_i               ( gpio_alt2_oen                            ),
-  .gpio_alt2_out_o               ( gpio_alt2_out                            )
+  .gpio_alt2_out_o               ( gpio0_alt2_out                           )
 );
 
 
