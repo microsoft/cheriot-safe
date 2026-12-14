@@ -36,7 +36,7 @@ wire [FIFO_PTR_BITS-1:0]  hp_addr;
 
 // Initialize the FIFO to all zeros
 initial
-  fifo <= '{default:0};
+  fifo = '{default:0};
 
 assign tp_addr = tp[FIFO_PTR_BITS-1:0];
 assign tp_ovf  = tp[FIFO_PTR_BITS];
